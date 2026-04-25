@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solucionador de Sistemas de Ecuaciones</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔢 Solucionador de Sistemas de Ecuaciones</h1>
+            <p class="subtitle">Resuelve sistemas 2x2 y 3x3 con gráficas interactivas</p>
+        </header>
+
+        <main>
+            <!-- Selector de tipo de sistema -->
+            <section class="control-panel">
+                <div class="selector">
+                    <label for="systemSize">Selecciona el tamaño del sistema:</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="systemSize" value="2" checked>
+                            <span>Sistema 2x2</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="systemSize" value="3">
+                            <span>Sistema 3x3</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="selector">
+                    <label for="method">Selecciona el método de resolución:</label>
+                    <select id="method">
+                        <option value="gauss">Eliminación de Gauss</option>
+                        <option value="cramer">Regla de Cramer</option>
+                        <option value="substitution">Sustitución</option>
+                    </select>
+                </div>
+            </section>
+
+            <div class="content-wrapper">
+                <!-- Panel de entrada de ecuaciones -->
+                <section class="input-section">
+                    <div id="equationsForm">
+                        <!-- Se genera dinámicamente con JavaScript -->
+                    </div>
+                    <div class="buttons-group">
+                        <button id="solveBtn" class="btn btn-primary">Resolver Sistema</button>
+                        <button id="clearBtn" class="btn btn-secondary">Limpiar</button>
+                    </div>
+                </section>
+
+                <!-- Panel de resultados -->
+                <section class="results-section">
+                    <div id="results" class="results-content">
+                        <p class="placeholder">Completa las ecuaciones y presiona "Resolver"</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Sección de gráficas -->
+            <section class="graphics-section">
+                <h2>Visualización Gráfica</h2>
+                <div class="chart-container">
+                    <canvas id="solutionChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Sección de pasos -->
+            <section class="steps-section">
+                <h2>Pasos de Resolución</h2>
+                <div id="stepsContent" class="steps-content">
+                    <p class="placeholder">Los pasos aparecerán aquí</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2026 Solucionador de Ecuaciones | Herramienta Educativa</p>
+        </footer>
+    </div>
+
+    <script src="math-utils.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

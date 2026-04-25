@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrucciones - Solucionador de Ecuaciones</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            overflow: hidden;
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        h2 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        p, li {
+            line-height: 1.8;
+            margin-bottom: 12px;
+            color: #555;
+        }
+        
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+        
+        code {
+            background: #f0f0f0;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #667eea;
+        }
+        
+        .example {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+        
+        .tip {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+        
+        .warning {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔢 Bienvenido al Solucionador de Sistemas de Ecuaciones</h1>
+        
+        <h2>¿Cómo usar la aplicación?</h2>
+        <ol>
+            <li><strong>Selecciona el tipo de sistema:</strong> Elige entre 2x2 (2 ecuaciones, 2 incógnitas) o 3x3</li>
+            <li><strong>Elige el método:</strong> Eliminación de Gauss, Regla de Cramer, o Sustitución</li>
+            <li><strong>Ingresa los coeficientes:</strong> Completa todos los campos numéricos</li>
+            <li><strong>Presiona Resolver:</strong> La aplicación mostrará la solución, pasos y gráfica</li>
+        </ol>
+        
+        <h2>Ejemplos de Uso</h2>
+        
+        <h3>Sistema 2x2</h3>
+        <div class="example">
+            <p><strong>Ecuación 1:</strong> 2x + 3y = 8</p>
+            <p><strong>Ecuación 2:</strong> 4x - y = 5</p>
+            <p><strong>Ingresa:</strong></p>
+            <ul>
+                <li>Ecuación 1: x=2, y=3, Resultado=8</li>
+                <li>Ecuación 2: x=4, y=-1, Resultado=5</li>
+            </ul>
+            <p><strong>Solución esperada:</strong> x = 1.538, y = 1.308</p>
+        </div>
+        
+        <h3>Sistema 3x3</h3>
+        <div class="example">
+            <p><strong>Ecuación 1:</strong> x + 2y + z = 6</p>
+            <p><strong>Ecuación 2:</strong> 2x - y + 3z = 4</p>
+            <p><strong>Ecuación 3:</strong> 3x + y - 2z = 7</p>
+            <p><strong>Solución esperada:</strong> x = 1.857, y = 1.571, z = 0.714</p>
+        </div>
+        
+        <h2>Métodos de Resolución</h2>
+        
+        <h3>📊 Eliminación de Gauss</h3>
+        <p>Transforma el sistema en una matriz triangular superior. Recomendado para sistemas grandes.</p>
+        
+        <h3>📐 Regla de Cramer</h3>
+        <p>Utiliza determinantes. Óptimo para sistemas 2x2 y 3x3. Requiere que det(A) ≠ 0.</p>
+        
+        <h3>↔️ Sustitución</h3>
+        <p>Despeja una variable y la sustituye. Mejor para sistemas pequeños y educativo.</p>
+        
+        <h2>Características Importantes</h2>
+        
+        <div class="tip">
+            <strong>✓ Visualización Gráfica:</strong> Todas las ecuaciones se grafican automáticamente. Verás las líneas (2x2) o planos (3x3) y su punto de intersección.
+        </div>
+        
+        <div class="tip">
+            <strong>✓ Pasos Detallados:</strong> La aplicación muestra cada operación realizada para resolver el sistema.
+        </div>
+        
+        <div class="tip">
+            <strong>✓ Verificación:</strong> Al final, se verifica que la solución satisface todas las ecuaciones originales.
+        </div>
+        
+        <div class="warning">
+            <strong>⚠️ Limitaciones:</strong> El sistema no puede resolver si la matriz es singular (determinante = 0), lo que indica infinitas soluciones o ninguna.
+        </div>
+        
+        <h2>Notas Técnicas</h2>
+        <ul>
+            <li>Los coeficientes pueden ser decimales: 2.5, -3.14, 0.001</li>
+            <li>La precisión es de 6 decimales</li>
+            <li>El sistema valida automáticamente la entrada</li>
+            <li>Compatible con Chrome, Firefox, Safari y Edge modernos</li>
+        </ul>
+        
+        <h2>Desplegar en GitHub Pages</h2>
+        <ol>
+            <li>Crea un repositorio en GitHub</li>
+            <li>Sube todos los archivos (index.html, styles.css, app.js, math-utils.js)</li>
+            <li>Ve a Settings → Pages</li>
+            <li>Selecciona la rama "main" como fuente</li>
+            <li>Tu sitio estará en: <code>https://tu-usuario.github.io/nombre-repo</code></li>
+        </ol>
+        
+        <h2>Estructura de Archivos</h2>
+        <div class="example">
+            <code>
+                programaParcial/<br>
+                ├── index.html<br>
+                ├── styles.css<br>
+                ├── app.js<br>
+                ├── math-utils.js<br>
+                ├── README.md<br>
+                ├── INSTRUCCIONES.html<br>
+                └── .gitignore
+            </code>
+        </div>
+        
+        <div class="button-group">
+            <a href="index.html" class="btn btn-primary">🚀 Ir a la Aplicación</a>
+            <button class="btn btn-secondary" onclick="window.history.back()">← Volver</button>
+        </div>
+    </div>
+</body>
+</html>

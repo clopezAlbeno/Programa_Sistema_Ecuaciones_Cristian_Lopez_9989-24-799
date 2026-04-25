@@ -1,0 +1,23 @@
+{
+  "name": "sistema-ecuaciones-solver",
+  "version": "1.0.0",
+  "description": "Solucionador de sistemas de ecuaciones 2x2 y 3x3 con visualización gráfica",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx http-server -p 8000"
+  },
+  "keywords": [
+    "ecuaciones",
+    "sistemas",
+    "matemáticas",
+    "solver",
+    "educativo"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}
